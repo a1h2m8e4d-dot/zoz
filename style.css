@@ -1691,6 +1691,87 @@ footer .footer-heart {
   }
 }
 
+/* ========== FLOATING MUSIC TOGGLE ========== */
+.music-toggle {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 950;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(145deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(26, 4, 9, 0.36);
+  opacity: 0;
+  transform: scale(0.7) translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+body.ready .music-toggle {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.music-toggle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(200, 162, 77, 0.4);
+}
+
+.music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.music-bars span {
+  width: 3px;
+  border-radius: 3px;
+  background: var(--gold-light);
+  animation: musicBar 0.9s ease-in-out infinite alternate;
+}
+
+.music-bars span:nth-child(1) { height: 7px; animation-delay: -0.2s; }
+.music-bars span:nth-child(2) { height: 15px; animation-delay: -0.5s; }
+.music-bars span:nth-child(3) { height: 10px; animation-delay: -0.8s; }
+
+@keyframes musicBar {
+  from { height: 4px; }
+  to { height: 16px; }
+}
+
+.music-muted-icon {
+  display: none;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.music-toggle:not(.playing) .music-bars {
+  display: none;
+}
+
+.music-toggle:not(.playing) .music-muted-icon {
+  display: block;
+  opacity: 0.7;
+}
+
+@media (max-width: 740px) {
+  .music-toggle {
+    bottom: 16px;
+    left: 16px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
