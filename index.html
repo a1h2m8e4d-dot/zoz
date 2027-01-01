@@ -236,6 +236,17 @@
     <div id="lightbox-counter"></div>
   </div>
 
+  <!-- موسيقى الخلفية (تشتغل تلقائياً بعد فتح كلمة المرور) -->
+  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+
+  <!-- زر تشغيل/إيقاف الأغنية العائم -->
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="تشغيل أو إيقاف الأغنية" title="تشغيل / إيقاف الأغنية">
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-muted-icon" aria-hidden="true">♪</span>
+  </button>
+
   <script src="script.js"></script>
 </body>
 </html>
