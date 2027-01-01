@@ -1,444 +1,241 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عيد ميلاد سعيد</title>
-  <style>
-    :root {
-      --bg: #140d14;
-      --card: #221622;
-      --text: #fff7fa;
-      --muted: #d8c2ce;
-      --accent: #ff6b9d;
-      --accent-2: #ffc2d6;
-      --border: rgba(255, 255, 255, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #351932, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.7;
-    }
-
-    /* شاشة القفل */
-    #lock-screen {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at top, #3c1b37, #120b12 70%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-      transition: opacity 0.35s ease;
-    }
-
-    #lock-screen.unlocked {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .lock-box {
-      width: 100%;
-      max-width: 380px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .lock-box h1 {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-    }
-
-    .lock-box p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    .lock-input {
-      width: 100%;
-      padding: 13px 16px;
-      font-size: 1.25rem;
-      text-align: center;
-      letter-spacing: 6px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.25);
-      color: var(--text);
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .lock-input:focus {
-      border-color: var(--accent);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #ff477e);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn.secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 0.88rem;
-      padding: 8px 12px;
-      margin-top: 8px;
-    }
-
-    .error-msg {
-      min-height: 24px;
-      color: #ff9cb8;
-      font-size: 0.9rem;
-      margin-top: 10px;
-    }
-
-    /* المحتوى الرئيسي */
-    main {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 36px 18px 72px;
-      display: none;
-    }
-
-    main.visible {
-      display: block;
-    }
-
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px;
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .hero h2 {
-      font-size: 1.9rem;
-      color: var(--accent-2);
-      margin-bottom: 10px;
-    }
-
-    .counter {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .counter div {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 6px;
-    }
-
-    .counter strong {
-      display: block;
-      font-size: 1.4rem;
-      color: var(--accent-2);
-    }
-
-    .counter span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .section-title {
-      font-size: 1.3rem;
-      margin: 24px 0 12px;
-      color: var(--accent-2);
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .polaroid {
-      background: #fff9fb;
-      color: #241822;
-      border-radius: 16px;
-      padding: 12px 12px 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .photo-frame {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f1dfe7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .fallback {
-      padding: 14px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #5b3b4c;
-    }
-
-    .caption {
-      margin-top: 10px;
-      font-weight: 700;
-      text-align: center;
-      font-size: 0.98rem;
-    }
-
-    .letter {
-      margin-top: 26px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
-    }
-
-    .letter p {
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .counter {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيد ميلاد سعيد يا أغلى الناس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <!-- شاشة القفل -->
-  <section id="lock-screen" aria-label="شاشة القفل">
-    <div class="lock-box">
-      <h1>مقفول بحب</h1>
-      <p>اكتب الباسورد (8 أرقام) عشان تفتح الصفحة</p>
+<body class="locked">
+
+  <!-- شريط تقدم التمرير الذهبي -->
+  <div id="scroll-progress"></div>
+
+  <!-- كانفاس التأثيرات (الكونفيتي واللمعان والقلوب) -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- شاشة القفل بكلمة المرور (ثلاثية الأبعاد) -->
+  <div id="lock-screen">
+    <div class="lock-bg-hearts" id="lock-particles"></div>
+    <div class="lock-orbit-scene" aria-hidden="true">
+      <div class="lock-orbit-ring"></div>
+      <div class="lock-orbit-ring"></div>
+    </div>
+
+    <div class="lock-card" id="lock-card">
+      <div class="lock-emblem-3d">
+        <div class="emblem-ring"></div>
+        <div class="emblem-ring r2"></div>
+        <div class="lock-icon-wrap">
+          <div class="lock-icon">❤</div>
+        </div>
+      </div>
+
+      <h2>هدية خاصة لكِ</h2>
+      <p>أدخلي كلمة المرور لفتح المفاجأة</p>
+
+      <div class="pin-dots" id="pin-dots" aria-hidden="true">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
       <input
-        id="pass-input"
-        class="lock-input"
-        type="tel"
+        type="password"
+        id="password-input"
+        class="pass-input"
+        maxlength="8"
         inputmode="numeric"
-        autocomplete="off"
         placeholder="••••••••"
-        maxlength="16"
-      />
-      <button id="unlock-btn" class="btn" type="button">فتح الصفحة</button>
-      <div id="error-msg" class="error-msg" role="alert"></div>
+        autocomplete="off"
+      >
+      <div id="lock-msg" class="lock-msg"></div>
+    </div>
+  </div>
+
+  <!-- الواجهة الرئيسية (3D Parallax) -->
+  <header class="hero" id="top">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+    <div class="hero-gyro" aria-hidden="true">
+      <div class="gyro-ring g1"></div>
+      <div class="gyro-ring g2"></div>
+      <div class="gyro-ring g3"></div>
+    </div>
+    <div class="floating-particles" id="hero-particles"></div>
+    <div class="hero-frame" id="hero-frame"></div>
+
+    <div class="hero-content" id="hero-content">
+      <div class="hero-crown hero-animate d1" aria-hidden="true"><span>✦</span></div>
+      <div class="hero-badge hero-animate d2">عيد ميلاد سعيد</div>
+      <h1 class="hero-animate d3">إلى أجمل ما في حياتي</h1>
+      <p class="subtitle hero-animate d4">كل عام وأنتِ النور الذي يضيء أيامي، والضحكة التي تُجمّل كل لحظاتي. صنعت لكِ هذا المكان ليحفظ ذكرياتنا معاً إلى الأبد.</p>
+      <div class="hero-date hero-animate d5">20 / 10</div>
+    </div>
+
+    <a href="#letter" class="scroll-cue" aria-label="انزل للأسفل">
+      <span>اكتشفي المفاجأة</span>
+      <span class="scroll-arrow"></span>
+    </a>
+  </header>
+
+  <!-- رسالة الظرف ثلاثي الأبعاد -->
+  <section id="letter">
+    <div class="section-title reveal">
+      <span class="section-kicker">FROM THE HEART</span>
+      <h2>رسالة من القلب</h2>
+      <div class="divider"><span>❤</span></div>
+      <p>اضغطي على الظرف أو الزر لفتح الرسالة</p>
+    </div>
+
+    <div class="letter-wrapper reveal reveal-delay-1">
+      <div class="envelope-stage" id="envelope-stage" role="button" tabindex="0" aria-label="فتح أو إغلاق الرسالة">
+        <div class="envelope-shadow"></div>
+        <div class="envelope-back"></div>
+        <div class="envelope-sheet">لكِ وحدكِ ❤</div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">❤</div>
+      </div>
+
+      <button class="envelope-btn" id="toggle-letter-btn">افتحي الرسالة</button>
+
+      <div class="letter-panel" id="letter-panel">
+        <div class="letter-panel-inner">
+          <div class="letter-card">
+            <span class="letter-quote">“</span>
+            <h3>حبيبتي الغالية،</h3>
+            <div class="letter-body">في يوم ميلادكِ، أردت أن أخبركِ أن وجودكِ في حياتي هو أجمل هدية حصلت عليها يوماً.
+كل تفصيلة صغيرة فيكِ، ضحكتكِ، طيبتكِ، ودعمكِ الدائم لي، تجعل كل يوم يمر معكِ أجمل من الذي قبله.
+أتمنى لكِ عاماً مليئاً بالسعادة، والنجاح، واللحظات التي تُشبه رقة قلبكِ.</div>
+            <div class="letter-sign">بكل الحب، دائماً وأبداً</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- المحتوى الرئيسي -->
-  <main id="app">
-    <section class="hero">
-      <h2>كل سنة وإنتِ طيبة</h2>
-      <p>صفحة صغيرة معمولة مخصوص عشانك، فيها أحلى لحظاتنا.</p>
-      <div class="counter" id="counter">
-        <div><strong id="days">0</strong><span>يوم</span></div>
-        <div><strong id="hours">0</strong><span>ساعة</span></div>
-        <div><strong id="minutes">0</strong><span>دقيقة</span></div>
-        <div><strong id="seconds">0</strong><span>ثانية</span></div>
+  <!-- معرض الذكريات (4 صور أساسية في الموقع مع تأثير 3D Tilt) -->
+  <section id="gallery">
+    <div class="section-title reveal">
+      <span class="section-kicker">OUR MEMORIES</span>
+      <h2>أجمل ذكرياتنا</h2>
+      <div class="divider"><span>✦</span></div>
+      <p>أربع لحظات تحكي قصتنا بأجمل ما فيها</p>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- يتم ملؤها من الصور الأساسية المدمجة في الموقع -->
+    </div>
+  </section>
+
+  <!-- أسباب حبك لها (بطاقات 3D قابلة للقلب) -->
+  <section id="reasons">
+    <div class="section-title reveal">
+      <span class="section-kicker">WHY YOU</span>
+      <h2>لماذا أحبكِ؟</h2>
+      <div class="divider"><span>❤</span></div>
+      <p>اضغطي على كل بطاقة لتُقلَب وتكشف لكِ سبباً من قلبي</p>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="flip-card reveal reveal-delay-1" tabindex="0" role="button" aria-label="اقلبي البطاقة الأولى">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-num">01</div>
+            <div class="flip-tap-hint">المسي لتكتشفي السبب ✦</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-heart">❤</div>
+            <div class="reason-text">لأن ضحكتكِ تُغيّر مزاجي في ثانية واحدة مهما كان يومي صعباً.</div>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <h3 class="section-title">معرض الذكريات</h3>
-    <section class="gallery" id="gallery"></section>
+      <div class="flip-card reveal reveal-delay-2" tabindex="0" role="button" aria-label="اقلبي البطاقة الثانية">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-num">02</div>
+            <div class="flip-tap-hint">المسي لتكتشفي السبب ✦</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-heart">❤</div>
+            <div class="reason-text">لأنكِ تفهمينني حتى دون أن أتكلم، وتكونين دائماً سندي الأول.</div>
+          </div>
+        </div>
+      </div>
 
-    <section class="letter">
-      <h3 class="section-title" style="margin-top: 0;">رسالة ليكي</h3>
-      <p>وجودك في حياتي بيفرق في كل تفصيلة، وبتمنى السنة دي تكون مليانة ضحك وراحة بال وتحقيق لكل اللي بتتمنيه.</p>
-      <p>دايماً في ضهرك ومبسوط بكل لحظة جمعتنا.</p>
-    </section>
-  </main>
+      <div class="flip-card reveal reveal-delay-3" tabindex="0" role="button" aria-label="اقلبي البطاقة الثالثة">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-num">03</div>
+            <div class="flip-tap-hint">المسي لتكتشفي السبب ✦</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-heart">❤</div>
+            <div class="reason-text">لأن كل مكان أكون فيه معكِ يتحول إلى أجمل مكان في العالم.</div>
+          </div>
+        </div>
+      </div>
 
-  <script>
-    const PASSCODE = "20102020";
-    const START_DATE = new Date("2020-10-20T00:00:00");
+      <div class="flip-card reveal reveal-delay-4" tabindex="0" role="button" aria-label="اقلبي البطاقة الرابعة">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-num">04</div>
+            <div class="flip-tap-hint">المسي لتكتشفي السبب ✦</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-heart">❤</div>
+            <div class="reason-text">لأن قلبكِ النقي وروحكِ الجميلة يستحقان كل الفرح في هذه الدنيا.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    const PHOTOS = [
-      { file: "1000212265_2.jpg", caption: "ضحكتك بتنور المكان" },
-      { file: "1000212264_2.jpg", caption: "أحلى صورة لينا" },
-      { file: "1000212263.jpg", caption: "لحظة مش بتتنسي" },
-      { file: "1000212262_2.jpg", caption: "دايماً سوا" }
-    ];
+  <!-- لحظة الأمنية وإطفاء الشموع -->
+  <section class="wish-section">
+    <div class="wish-card reveal">
+      <div class="cake-stage" id="cake-stage" aria-hidden="true">
+        <div class="candles-row">
+          <div class="candle"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></div>
+          <div class="candle"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></div>
+          <div class="candle"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-base"></div>
+      </div>
 
-    function normalizeDigits(value) {
-      const arabicMap = {
-        "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
-        "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9",
-        "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4",
-        "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9"
-      };
-      return String(value || "")
-        .replace(/[٠-٩۰-۹]/g, (ch) => arabicMap[ch] || ch)
-        .replace(/\D+/g, "");
-    }
+      <h3>تمنّي أمنية يا أجمل الناس</h3>
+      <p>أغمضي عينيكِ للحظة، ثم أطفئي الشموع لتبدأ سنتكِ الجديدة بكل الحب</p>
+      <button class="wish-btn" id="wish-btn">أطفئي الشموع ✨</button>
+      <div class="wish-result" id="wish-result">يا رب كل أمنياتكِ تتحقق وتبقى ضحكتكِ دايماً منوّرة حياتي ❤</div>
+    </div>
+  </section>
 
-    const lockScreen = document.getElementById("lock-screen");
-    const passInput = document.getElementById("pass-input");
-    const unlockBtn = document.getElementById("unlock-btn");
-    const errorMsg = document.getElementById("error-msg");
-    const app = document.getElementById("app");
+  <footer>
+    صُنع بكل <span class="footer-heart">❤</span> خصيصاً لأجلكِ
+  </footer>
 
-    function openApp() {
-      errorMsg.textContent = "";
-      lockScreen.classList.add("unlocked");
-      app.classList.add("visible");
-      setTimeout(() => {
-        lockScreen.style.display = "none";
-      }, 360);
-    }
+  <!-- عارض الصور كامل الشاشة ثلاثي الأبعاد -->
+  <div id="lightbox">
+    <button class="lb-btn" id="lightbox-close" aria-label="إغلاق">&times;</button>
+    <button class="lb-btn" id="lightbox-prev" aria-label="الصورة السابقة">&#8250;</button>
+    <img id="lightbox-img" src="" alt="">
+    <button class="lb-btn" id="lightbox-next" aria-label="الصورة التالية">&#8249;</button>
+    <div id="lightbox-caption"></div>
+    <div id="lightbox-counter"></div>
+  </div>
 
-    function checkPassword(auto = false) {
-      const clean = normalizeDigits(passInput.value);
-      if (clean === PASSCODE) {
-        openApp();
-        return;
-      }
-      if (!auto) {
-        errorMsg.textContent = "الباسورد غلط، جرّب تاني.";
-      }
-    }
-
-    unlockBtn.addEventListener("click", () => checkPassword(false));
-    passInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") checkPassword(false);
-    });
-    passInput.addEventListener("input", () => {
-      const clean = normalizeDigits(passInput.value);
-      if (clean.length >= PASSCODE.length) {
-        checkPassword(true);
-      }
-    });
-
-    function updateCounter() {
-      const now = new Date();
-      const diff = Math.max(0, now - START_DATE);
-      const totalSeconds = Math.floor(diff / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      document.getElementById("days").textContent = days;
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-    }
-
-    function renderGallery() {
-      const gallery = document.getElementById("gallery");
-      gallery.innerHTML = "";
-
-      PHOTOS.forEach((item, index) => {
-        const card = document.createElement("article");
-        card.className = "polaroid";
-
-        const frame = document.createElement("div");
-        frame.className = "photo-frame";
-
-        const img = document.createElement("img");
-        img.src = item.file;
-        img.alt = item.caption;
-
-        const savedData = (() => {
-          try {
-            return localStorage.getItem("photo_" + index);
-          } catch (_) {
-            return null;
-          }
-        })();
-
-        if (savedData) {
-          img.src = savedData;
-        }
-
-        img.onerror = () => {
-          frame.innerHTML = "";
-          const fallback = document.createElement("div");
-          fallback.className = "fallback";
-          fallback.innerHTML = `<div>الصورة <strong>${item.file}</strong> مش موجودة جنب الملف</div>`;
-
-          const fileInput = document.createElement("input");
-          fileInput.type = "file";
-          fileInput.accept = "image/*";
-          fileInput.style.display = "none";
-
-          const pickBtn = document.createElement("button");
-          pickBtn.type = "button";
-          pickBtn.className = "btn secondary";
-          pickBtn.textContent = "اختار الصورة من الموبايل";
-          pickBtn.onclick = () => fileInput.click();
-
-          fileInput.onchange = () => {
-            const file = fileInput.files && fileInput.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              const dataUrl = reader.result;
-              try {
-                localStorage.setItem("photo_" + index, dataUrl);
-              } catch (_) {}
-              frame.innerHTML = "";
-              const newImg = document.createElement("img");
-              newImg.src = dataUrl;
-              newImg.alt = item.caption;
-              frame.appendChild(newImg);
-            };
-            reader.readAsDataURL(file);
-          };
-
-          fallback.appendChild(pickBtn);
-          fallback.appendChild(fileInput);
-          frame.appendChild(fallback);
-        };
-
-        const caption = document.createElement("div");
-        caption.className = "caption";
-        caption.textContent = item.caption;
-
-        frame.appendChild(img);
-        card.appendChild(frame);
-        card.appendChild(caption);
-        gallery.appendChild(card);
-      });
-    }
-
-    updateCounter();
-    setInterval(updateCounter, 1000);
-    renderGallery();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
