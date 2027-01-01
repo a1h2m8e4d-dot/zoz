@@ -195,6 +195,55 @@ if (isDesktopHover) {
   });
 }
 
+// ========== موسيقى الخلفية (تشتغل فور إدخال الباسورد) ==========
+const bgMusic = document.getElementById("bg-music");
+const musicToggle = document.getElementById("music-toggle");
+let fadeInterval = null;
+
+function fadeInMusic(targetVolume = 0.75, duration = 1400) {
+  if (!bgMusic) return;
+  if (fadeInterval) clearInterval(fadeInterval);
+  const steps = 28;
+  const stepTime = duration / steps;
+  const increment = targetVolume / steps;
+  bgMusic.volume = 0;
+
+  fadeInterval = setInterval(() => {
+    const nextVol = Math.min(targetVolume, bgMusic.volume + increment);
+    bgMusic.volume = nextVol;
+    if (nextVol >= targetVolume) {
+      clearInterval(fadeInterval);
+      fadeInterval = null;
+    }
+  }, stepTime);
+}
+
+function startMusic() {
+  if (!bgMusic) return;
+  bgMusic.play().then(() => {
+    if (musicToggle) musicToggle.classList.add("playing");
+    fadeInMusic(0.75, 1400);
+  }).catch(() => {
+    // في حال عدم وجود ملف song.mp3 أو حظر التشغيل التلقائي
+    if (musicToggle) musicToggle.classList.remove("playing");
+  });
+}
+
+if (musicToggle && bgMusic) {
+  musicToggle.addEventListener("click", () => {
+    if (bgMusic.paused) {
+      startMusic();
+    } else {
+      if (fadeInterval) {
+        clearInterval(fadeInterval);
+        fadeInterval = null;
+      }
+      bgMusic.pause();
+      musicToggle.classList.remove("playing");
+    }
+  });
+}
+
 // ========== شاشة القفل ==========
 function updatePinDots(length, isError = false) {
   pinDots.forEach((dot, idx) => {
@@ -212,6 +261,8 @@ passInput.addEventListener("input", () => {
 
   if (val.length === 8) {
     if (val === CORRECT_PASS) {
+      // تشغيل الأغنية مباشرة داخل حدث إدخال الباسورد لضمان عملها على الهاتف
+      startMusic();
       passInput.classList.add("success");
       lockMsg.classList.add("ok");
       lockMsg.textContent = "أهلاً بكِ يا أجمل الناس ❤";
